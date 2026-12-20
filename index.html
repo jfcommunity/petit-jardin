@@ -33,6 +33,44 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:10px}
 #app{max-width:560px;margin:0 auto;padding:8px 16px calc(48px + env(safe-area-inset-bottom))}
 h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
+
+/* ---------- Écran d'accueil : le jardin ---------- */
+#welcome{position:fixed;inset:0;z-index:120;overflow:hidden;cursor:pointer;opacity:0;transition:opacity .7s ease;background:#a98fe0;-webkit-tap-highlight-color:transparent}
+#welcome.framed{position:absolute;inset:auto;top:0;left:0;width:100%;height:min(100vh,820px)}
+#welcome.on{opacity:1}#welcome.off{opacity:0;pointer-events:none}
+#welcome.day{--sk0:#a98fe0;--sk1:#d6b2ee;--sk2:#f8c6dc;--sk3:#ffe8de;--sea0:#a5ddee;--sea1:#62b9da;--h1:#cdbdea;--h2:#a9d8b5;--h3:#86c79b;--gr0:#86cd9b;--gr1:#4ea878}
+#welcome.night{--sk0:#1b1243;--sk1:#3a2b7c;--sk2:#7a4fa8;--sk3:#d58fc0;--sea0:#3b5aa6;--sea1:#1c2f6d;--h1:#4a3a8c;--h2:#2f5a6e;--h3:#26495f;--gr0:#2f6a6a;--gr1:#1d4a52}
+#welcome .wls{position:absolute;inset:0;width:100%;height:100%;display:block}
+#welcome .wlcl{animation:wlcl 70s linear infinite alternate}#welcome .wlcl.b{animation-duration:95s;animation-direction:alternate-reverse}
+@keyframes wlcl{from{transform:translateX(-30px)}to{transform:translateX(40px)}}
+#welcome .wlsh{animation:wlsh 4.5s ease-in-out infinite}
+@keyframes wlsh{0%,100%{opacity:.15;transform:translateX(-4px)}50%{opacity:.8;transform:translateX(5px)}}
+#welcome .wlst{animation:wlst 3.6s ease-in-out infinite}
+@keyframes wlst{0%,100%{opacity:.25}50%{opacity:1}}
+#welcome .wlboat{animation:wlboat 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wlboat{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-2px)}}
+#welcome .wlfw{transform-box:fill-box;transform-origin:50% 100%;animation:wlsway 4s ease-in-out infinite}
+@keyframes wlsway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+#welcome .wlb{position:absolute;left:-70px;width:var(--z);height:var(--z);animation:wlf1 var(--d) linear infinite;animation-delay:var(--dl);pointer-events:none}
+#welcome .wlb.r{left:auto;right:-70px;animation-name:wlf2}
+#welcome .wlb svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px rgba(60,20,100,.25));animation:wlflap .9s ease-in-out infinite}
+#welcome .wlb.r .wli{transform:scaleX(-1)}
+@keyframes wlflap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.5)}}
+@keyframes wlf1{0%{transform:translate(0,0)}20%{transform:translate(28vw,-5vh)}45%{transform:translate(56vw,3vh)}70%{transform:translate(86vw,-6vh)}100%{transform:translate(128vw,2vh)}}
+@keyframes wlf2{0%{transform:translate(0,0)}25%{transform:translate(-30vw,4vh)}50%{transform:translate(-60vw,-5vh)}75%{transform:translate(-88vw,3vh)}100%{transform:translate(-128vw,-2vh)}}
+#welcome .wlfish{position:absolute;width:var(--z);height:var(--z);animation:bob 3.6s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(20,60,120,.3))}
+#welcome .wlfish svg{width:100%;height:100%;display:block}
+#welcome .wlfl{position:absolute;width:var(--z);height:var(--z);transform-origin:50% 100%;animation:wlsway 4.4s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(40,80,60,.3))}
+#welcome .wlfl svg{width:100%;height:100%;display:block}
+#welcome .wlsp{position:absolute;color:#fff;animation:wlst 4s ease-in-out infinite;pointer-events:none;text-shadow:0 0 8px rgba(255,255,255,.9)}
+#welcome .wlt{position:absolute;left:0;right:0;top:19%;text-align:center;color:#fff;pointer-events:none;padding:0 16px;text-shadow:0 2px 22px rgba(70,30,120,.55)}
+#welcome .wlt small{display:block;font-family:var(--hand);font-size:34px;line-height:1;opacity:.95}
+#welcome .wlt b{display:block;font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(72px,26vw,128px);line-height:1;letter-spacing:-.02em;margin:2px 0 6px;animation:wlname 1.6s cubic-bezier(.2,.9,.3,1) both}
+#welcome .wlt span{display:block;font-size:16px;opacity:.92}
+@keyframes wlname{from{opacity:0;transform:translateY(14px) scale(.94);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+#welcome .wlh{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(59,24,98,.42);color:#fff;border-radius:99px;padding:9px 20px;font-size:14px;font-weight:600;white-space:nowrap;pointer-events:none;animation:wlpulse 2.6s ease-in-out infinite}
+@keyframes wlpulse{0%,100%{opacity:.7}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#welcome{transition:none}}
 </style>
 </head>
 <body>
@@ -43,6 +81,7 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="pause" hidden></div>
 <div id="gift" hidden></div>
+<div id="welcome" hidden role="button" tabindex="0" aria-label="Entrer dans mon jardin"></div>
 
 <style>
 /* Fond animé léger */
@@ -1460,6 +1499,81 @@ function buildBg(){
   bg.innerHTML=h;
 }
 buildBg();
+
+/* ---------- Écran d'accueil : un jardin apaisant à chaque ouverture ---------- */
+const $wl=document.getElementById('welcome');
+let wlTimer=null,wlOpen=false;
+function wlRand(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function wlScene(night){
+  const R=wlRand(11),W=390,H=844;
+  let sv=`<svg class="wls" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+  <linearGradient id="wlsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sk0)"/><stop offset=".35" style="stop-color:var(--sk1)"/><stop offset=".7" style="stop-color:var(--sk2)"/><stop offset="1" style="stop-color:var(--sk3)"/></linearGradient>
+  <linearGradient id="wlsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea0)"/><stop offset="1" style="stop-color:var(--sea1)"/></linearGradient>
+  <linearGradient id="wlgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gr0)"/><stop offset="1" style="stop-color:var(--gr1)"/></linearGradient>
+  <radialGradient id="wlsun"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff2d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#wlsk)"/>`;
+  if(night){
+    for(let i=0;i<34;i++)sv+=`<circle class="wlst" cx="${R()*W}" cy="${R()*330}" r="${.7+R()*1.5}" fill="#fff" style="animation-delay:${-R()*4}s"/>`;
+    sv+=`<circle cx="292" cy="150" r="70" fill="url(#wlsun)"/><circle cx="292" cy="150" r="24" fill="#fff8e2"/><circle cx="302" cy="144" r="21" fill="var(--sk1)" opacity=".5"/>`;
+  }else{
+    sv+=`<circle cx="290" cy="350" r="150" fill="url(#wlsun)"/><circle cx="290" cy="350" r="30" fill="#fff6df"/>`;
+    sv+=`<g class="wlcl" fill="#fff" opacity=".6"><ellipse cx="80" cy="120" rx="52" ry="13"/><ellipse cx="112" cy="108" rx="34" ry="12"/><ellipse cx="300" cy="86" rx="46" ry="11"/></g><g class="wlcl b" fill="#fff" opacity=".5"><ellipse cx="250" cy="250" rx="58" ry="12"/><ellipse cx="282" cy="240" rx="30" ry="10"/><ellipse cx="40" cy="285" rx="40" ry="10"/></g>`;
+  }
+  sv+=`<rect y="360" width="${W}" height="125" fill="url(#wlsea)"/><rect y="359" width="${W}" height="1.6" fill="#fff" opacity=".55"/>`;
+  sv+=`<path d="M40 360c14-16 34-17 52-3 12-6 24-4 32 3z" fill="var(--h1)" opacity=".85"/>`;
+  for(let i=0;i<16;i++){const w=14+R()*26;sv+=`<rect class="wlsh" x="${R()*(W-w)}" y="${368+R()*98}" width="${w}" height="2" rx="1" fill="#fff" style="animation-delay:${-R()*4.5}s"/>`}
+  sv+=`<g transform="translate(238 332)"><g class="wlboat"><path d="M0 24h34l-6 9H6z" fill="#fff" opacity=".95"/><path d="M17 3v21H4z" fill="#fff" opacity=".9"/><path d="M19 8v16h12z" fill="#f9b8d4"/></g></g>`;
+  sv+=`<path d="M0 480c70-30 150-32 220-14s130 8 170-12v110H0z" fill="var(--h1)"/>`;
+  sv+=`<path d="M0 522c80-34 170-20 250-4s110 2 140-14v120H0z" fill="var(--h2)"/>`;
+  sv+=`<path d="M0 575c100-28 220-14 390-26v300H0z" fill="url(#wlgr)"/>`;
+  const cols=['#ffffff','#f9b8d4','#d9c2f5','#ffe39a','#f59bc0'];
+  const fl=[];for(let i=0;i<46;i++)fl.push([R()*W,586+R()*244]);fl.sort((a,b)=>a[1]-b[1]);
+  fl.forEach(([x,y],i)=>{const k=.55+(y-586)/244*1.0,c=cols[Math.floor(R()*cols.length)],r=6.5*k,n=5,h=26*k+R()*10*k;
+    let g=`<g class="wlfw" style="animation-delay:${-R()*4}s"><path d="M${x} ${y}q${(R()-.5)*8} ${-h/2} ${(R()-.5)*6} ${-h}" stroke="#3f9a6a" stroke-width="${1.6*k}" fill="none" stroke-linecap="round"/>`;
+    const cx=x,cy=y-h;for(let j=0;j<n;j++){const a=j/n*6.283;g+=`<circle cx="${cx+Math.cos(a)*r*.95}" cy="${cy+Math.sin(a)*r*.95}" r="${r*.78}" fill="${c}"/>`}
+    g+=`<circle cx="${cx}" cy="${cy}" r="${r*.5}" fill="${c==='#ffe39a'?'#f2a65a':'#ffe39a'}"/></g>`;sv+=g});
+  return sv+'</svg>';
+}
+function showWelcome(force){
+  if(wlOpen||!$wl)return;
+  if(!force&&navigator.webdriver)return;
+  const h=new Date().getHours(),night=h>=20||h<6,rnd=Math.random;
+  $wl.className=(night?'night':'day')+(framed?' framed':'');
+  let o=wlScene(night);
+  const sparks=night?'':Array.from({length:7},()=>`<i class="wlsp" style="left:${rnd()*94}%;top:${4+rnd()*38}%;font-size:${10+rnd()*10}px;animation-delay:${-rnd()*4}s">✦</i>`).join('');
+  let flies=[],fish=[],flow=[];
+  try{
+    ['pap','pap2'].forEach(sid=>collOf(sid).slice(-6).forEach(i=>flies.push([sid,i])));
+    collOf('mer').slice(-4).forEach(i=>fish.push(['mer',i]));
+    collOf('flo').slice(-5).forEach(i=>flow.push(['flo',i]));
+  }catch(e){}
+  flies=flies.slice(-7);
+  const dflt=SETS[0].items.map((it,i)=>[it.r,i]).filter(x=>x[0]===0).map(x=>x[1]);
+  for(let i=0;flies.length<9&&i<dflt.length;i++){if(!flies.some(f=>f[0]==='pap'&&f[1]===dflt[i]))flies.push(['pap',dflt[i]])}
+  flies.forEach(([sid,i],n)=>{const z=34+rnd()*22,rev=n%2===1;
+    o+=`<div class="wlb${rev?' r':''}" style="--z:${z}px;--d:${26+rnd()*20}s;--dl:${-rnd()*40}s;top:${12+rnd()*58}%"><div class="wli">${itemSVG(sid,i)}</div></div>`});
+  fish.forEach(([sid,i],n)=>{o+=`<div class="wlfish" style="--z:${34+rnd()*12}px;left:${8+n*22+rnd()*6}%;top:${44+rnd()*7}%;animation-delay:${-rnd()*3}s">${itemSVG(sid,i)}</div>`});
+  flow.forEach(([sid,i],n)=>{o+=`<div class="wlfl" style="--z:${46+rnd()*14}px;left:${6+n*18+rnd()*6}%;top:${76+rnd()*10}%;animation-delay:${-rnd()*4}s">${itemSVG(sid,i)}</div>`});
+  o+=sparks+`<div class="wlt"><small>coucou</small><b>Lilie</b><span>ton petit jardin t’attend ✦</span></div><div class="wlh">touche pour entrer</div>`;
+  $wl.innerHTML=o;$wl.hidden=false;wlOpen=true;
+  try{window.scrollTo(0,0)}catch(e){}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$wl.classList.add('on')));
+  clearTimeout(wlTimer);wlTimer=setTimeout(hideWelcome,reduce?3000:6000);
+}
+function hideWelcome(){
+  if(!wlOpen)return;wlOpen=false;clearTimeout(wlTimer);
+  $wl.classList.remove('on');$wl.classList.add('off');
+  setTimeout(()=>{$wl.hidden=true;$wl.innerHTML='';$wl.classList.remove('off')},750);
+}
+$wl.addEventListener('click',hideWelcome);
+$wl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();hideWelcome()}});
+let wlHiddenAt=0;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){wlHiddenAt=Date.now();return}
+  const busy=!document.getElementById('pause').hidden||!document.getElementById('gift').hidden;
+  if(wlHiddenAt&&Date.now()-wlHiddenAt>20*60*1000&&!busy)showWelcome();
+});
+if(/[?&]splash=0/.test(location.search)){}else showWelcome(/[?&]splash=1/.test(location.search));
 </script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* Service worker : l'appli fonctionne hors connexion après la première visite. */
-const CACHE = 'lilie-v11';
+const CACHE = 'lilie-v12';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './hero-stars.jpg', './calmer.mp3', './calmer2.mp3', './calmer3.mp3'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
