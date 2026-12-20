@@ -1031,7 +1031,12 @@ let trk=0;try{trk=+localStorage.getItem('lilie-track')||0}catch(e){}
 if(trk<0||trk>=TRACKS.length)trk=0;
 function fadeTo(v,done){clearInterval(fadeT);if(!aud)return;fadeT=setInterval(()=>{const d=v-aud.volume;if(Math.abs(d)<.04){aud.volume=v;clearInterval(fadeT);done&&done()}else aud.volume=Math.max(0,Math.min(1,aud.volume+Math.sign(d)*.04))},80)}
 function musicOn(){try{if(aud){aud.pause()}aud=new Audio(TRACKS[trk][0]);aud.loop=true;aud.volume=0;const pr=aud.play();pr&&pr.catch&&pr.catch(()=>{});fadeTo(.7)}catch(e){}}
-function musicOff(){try{if(aud){const a=aud;clearInterval(fadeT);fadeT=setInterval(()=>{a.volume=Math.max(0,a.volume-.05);if(a.volume<=.02){clearInterval(fadeT);a.pause()}},80)}}catch(e){}}
+function musicOff(now){try{if(aud){const a=aud;clearInterval(fadeT);
+  /* Sur iPhone le volume ne peut pas être baissé par le code : on coupe de force après un court fondu */
+  let iv;const stop=()=>{clearInterval(iv);try{a.pause()}catch(e){}};
+  if(now){stop();return}
+  iv=setInterval(()=>{try{a.volume=Math.max(0,a.volume-.05)}catch(e){}if(a.volume<=.02)stop()},80);fadeT=iv;
+  setTimeout(stop,1400)}}catch(e){}}
 function musicBtns(sel){return TRACKS.map((t,i)=>`<button class="mchip${sel===i?' on':''}" data-track="${i}">♪ ${t[1]}</button>`).join('')+`<button class="mchip${sel===-1?' on':''}" data-track="-1">Sans musique</button>`}
 const NEEDS=[
  ['J’ai faim','Alors mange, tranquillement, assise. Pas besoin de te justifier ni d’attendre un moment « mérité ».'],
@@ -1082,7 +1087,7 @@ function endTimer(){
   try{burst(innerWidth/2,cy(),50)}catch(e){}
 }
 let calmDone=false;
-function closePause(){clearInterval(tmI);musicOff();clearTimeout(bt1);clearTimeout(bt2);$p.hidden=true;$p.innerHTML='';try{lastFocus&&lastFocus.focus()}catch(e){}if(calmDone){calmDone=false;render(true)}}
+function closePause(){clearInterval(tmI);musicOff(true);clearTimeout(bt1);clearTimeout(bt2);$p.hidden=true;$p.innerHTML='';try{lastFocus&&lastFocus.focus()}catch(e){}if(calmDone){calmDone=false;render(true)}}
 $p.addEventListener('click',e=>{
   if(e.target===$p||e.target.id==='pclose'){closePause();return}
   const tm=e.target.closest('[data-min]');if(tm){startTimer(+tm.dataset.min);return}
@@ -1283,9 +1288,11 @@ const totalColl=()=>SETS.reduce((n,x)=>n+collOf(x.id).length,0);
 const setUnlocked=sid=>{const k=SETS.findIndex(x=>x.id===sid);return SETS.slice(0,k).every(x=>collOf(x.id).length>=x.items.length)};
 const isFly=k=>k==='butterfly'||k==='monarch'||k==='swallow';
 function award(key){const G=S.gifts;if(G.won[key])return false;G.won[key]=1;G.box.push(key);save();return true}
-function checkGifts(auto){
+function checkGifts(auto,dk){
   let got=false;const k=iso(dateOf(todayIdx));
   if(dayStats(todayIdx).p===100&&award('day|'+k))got=true;
+  /* une journée de cette semaine terminée en rattrapage (jour déjà passé) donne aussi son cadeau */
+  if(dk&&dk!==k){for(let i=0;i<todayIdx;i++){if(iso(dateOf(i))===dk&&dayStats(i).p===100&&award('day|'+dk))got=true}}
   const k5=iso(dateOf(5));let t=0,d=0;
   RITUAL.forEach(p=>p.st.filter(s=>!S.express||s.e).forEach(s=>{t++;if(S.c[k5+'|'+s.id])d++}));
   if(t&&d===t&&award('sat|'+k5))got=true;
@@ -1381,7 +1388,7 @@ $app.addEventListener('change',e=>{
       else if(r==='samedi')full=document.getElementById('satpct').textContent==='100%';
       else if(r==='calendrier')full=document.getElementById('calpct').textContent==='100%';
       if(full)setTimeout(()=>{burst(innerWidth*.25,cy(),70);burst(innerWidth*.75,cy(),70);toast('Bravo, tu l’as fait ✦')},180);
-      checkGifts(true);
+      checkGifts(true,t.dataset.k.split('|')[0]);
     }
   }
 });
@@ -1567,6 +1574,8 @@ function hideWelcome(){
 }
 $wl.addEventListener('click',hideWelcome);
 $wl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();hideWelcome()}});
+addEventListener('pagehide',()=>{try{aud&&aud.pause()}catch(e){}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&aud&&!aud.paused&&!calmK&&!$p.hidden)closePause()});
 let wlHiddenAt=0;
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){wlHiddenAt=Date.now();return}
